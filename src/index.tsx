@@ -8,6 +8,7 @@ import React, {
 import {
   I18nManager,
   Image,
+  Platform,
   StyleSheet,
   useWindowDimensions,
   ViewStyle,
@@ -1034,7 +1035,18 @@ const GalleryComponent = <T extends any>(
 
   return (
     <GestureHandlerRootView style={[styles.container, style]}>
-      <Animated.View style={[styles.rowContainer, animatedStyle]}>
+      <Animated.View
+        style={[
+          styles.rowContainer,
+          Platform.OS === 'android' &&
+            data.length > 1 && {
+              width:
+                dimensions.width +
+                (data.length - 1) * (dimensions.width + emptySpaceWidth),
+            },
+          animatedStyle,
+        ]}
+      >
         {data.map((item: any, i) => {
           const isFirst = i === 0;
 
